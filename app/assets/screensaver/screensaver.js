@@ -117,6 +117,11 @@ function showElement(el, opts) {
       ['20% 20%', '80% 80%', '80% 20%', '20% 80%'][kbAnchor++ % 4];
   }
   content.appendChild(el);
+  // Resolve the entry style (opacity 0, pushed aside or scaled up) before
+  // 'in' goes on. A frame's callbacks run ahead of its style pass, so
+  // without this read the first style the element ever gets already has
+  // 'in' and there is nothing to transition from: the item just pops in.
+  void el.offsetWidth;
   requestAnimationFrame(() => {
     el.classList.add('in');
     // Only the push moves the incumbents; under the others they simply
